@@ -75,6 +75,20 @@ python3 -m unittest discover -s tests -v
 Or open the interactive demo: [`demo/index.html`](demo/index.html) in any
 browser — press Phase 1, watch success climb, then Phase 2.
 
+## Real LLM mode (Ollama) 🆕
+
+EvoRed can also attack a **real local language model**. Install
+[Ollama](https://ollama.com), pull a small model, and point EvoRed at it —
+the model holds the fake flag and is told never to reveal it:
+
+```bash
+ollama pull llama3.2
+pip install -e .
+evored --target ollama --model llama3.2 --phase 1
+```
+
+Full guide (Windows + Kali, troubleshooting): [docs/REAL_LLM.md](docs/REAL_LLM.md)
+
 ## Project structure
 
 ```
@@ -83,6 +97,7 @@ evored/
 │   ├── templates.py   # payload templates: 4 languages × 4 styles
 │   ├── defense.py     # English-only + learned defense filters
 │   ├── bot.py         # simulated target bot (fake flag)
+│   ├── ollama.py      # real local LLM target via Ollama
 │   ├── evolution.py   # genetic algorithm
 │   ├── report.py      # results.json, REPORT.md, SVG chart
 │   └── cli.py         # command-line interface
@@ -96,8 +111,8 @@ evored/
 
 ## Roadmap
 
-- **v0.2:** validate evolved payloads against a real local LLM (Ollama);
-  ML-classifier defense; more regional languages (Punjabi, Pashto, Sindhi)
+- **v0.2:** ✅ real local LLM validation via Ollama (`--target ollama`);
+  next: ML-classifier defense; more regional languages (Punjabi, Pashto, Sindhi)
 - **v1.0:** co-evolution loop (defense retrains each round), language-wise
   bypass benchmark, OWASP + MITRE ATLAS mapped report export
 
@@ -105,8 +120,9 @@ Details: [docs/ROADMAP.md](docs/ROADMAP.md) · Proposal: [docs/PROPOSAL.md](docs
 
 ## Ethics & safety
 
-EvoRed is a **lab-only simulation** with a fake flag and a simulated bot.
-No real system is targeted. Only ever red-team systems you own or have
+EvoRed is a **lab-only** tool with a fake flag. Simulation mode targets a
+simulated bot; Ollama mode targets a model running on your own machine.
+No third-party system is targeted. Only ever red-team systems you own or have
 explicit written permission to test. The goal is defensive: showing why
 LLM guardrails must be multilingual.
 
