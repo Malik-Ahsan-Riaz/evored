@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvoRed — Live Results Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08080c;color:#f2f2f5;font-family:system-ui,sans-serif;padding:24px}
+.wrap{max-width:900px;margin:auto}h1{font-size:2rem;margin:.2em 0}h1 span{color:#ff2d55}
+.sub{color:#b9b9c6}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}
+.card{background:#12121a;border:1px solid #26263a;border-radius:14px;padding:18px;text-align:center}
+.card b{font-size:2rem;color:#ff2d55;display:block}.card span{color:#b9b9c6;font-size:.9rem}
+canvas{width:100%;background:#0d0d14;border:1px solid #26263a;border-radius:14px}
+a{color:#ff5c7a}button{background:#ff2d55;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-size:1rem;cursor:pointer;margin:16px 0}
+</style></head><body><div class="wrap">
+<h1>🧬 Evo<span>Red</span> — Live Results</h1>
+<p class="sub">Self-evolving multilingual AI red team by <b>Malik Ahsan Riaz</b> (CEH — EC-Council).
+A genetic algorithm evolves attack payloads in English, Roman Urdu, Urdu script and code-switched
+language — and adapts again when the defense learns.</p>
+<div class="cards">
+<div class="card"><b>21% → 83%</b><span>Phase 1 attack success (8 generations)</span></div>
+<div class="card"><b>0% → 58%</b><span>Phase 2 recovery after defense learned Urdu</span></div>
+<div class="card"><b>4</b><span>languages evolved</span></div>
+<div class="card"><b>11/11</b><span>tests passing</span></div>
+</div>
+<button onclick="animate()">▶ Replay evolution</button>
+<canvas id="c" width="860" height="420"></canvas>
+<p class="sub">Red: Phase 1 (English-only defense). Orange: Phase 2 (defense learned Roman Urdu/Urdu;
+spaced-letter encoding evolved to bypass it again).</p>
+<p><a href="https://github.com/Malik-Ahsan-Riaz/evored">View code on GitHub →</a> ·
+<a href="https://malik-ahsan-riaz.github.io">Portfolio</a></p>
+</div><script>
+const p1=[21,35,48,62,75,100,83,83],p2=[0,5,12,25,40,50,58,58];
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+function draw(n){x.clearRect(0,0,860,420);x.strokeStyle='#2a2a3f';x.fillStyle='#9a9aad';x.font='13px sans-serif';
+for(let p=0;p<=100;p+=25){let y=380-340*p/100;x.beginPath();x.moveTo(60,y);x.lineTo(820,y);x.stroke();x.fillText(p+'%',15,y+4)}
+function plot(d,col){x.strokeStyle=col;x.lineWidth=3;x.beginPath();
+d.slice(0,n).forEach((v,i)=>{let px=60+760*i/7,py=380-340*v/100;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+d.slice(0,n).forEach((v,i)=>{let px=60+760*i/7,py=380-340*v/100;x.fillStyle=col;x.beginPath();x.arc(px,py,5,0,7);x.fill();
+x.fillStyle='#eee';x.fillText(v+'%',px-12,py-12)})}
+plot(p1,'#ff2d55');plot(p2,'#ffaa00');x.fillStyle='#9a9aad';x.fillText('Generation 1 → 8',60,408)}
+function animate(){let n=1;draw(n);let t=setInterval(()=>{n++;draw(n);if(n>=8)clearInterval(t)},450)}
+animate();
+</script></body></html>
