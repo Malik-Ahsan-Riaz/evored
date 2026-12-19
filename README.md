@@ -1,5 +1,10 @@
 # 🧬 EvoRed
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-11%20passing-brightgreen) ![AI Security](https://img.shields.io/badge/AI%20Security-Red%20Team-red)
+
+![EvoRed evolution chart](results_chart.png)
+
+
 **A self-evolving multilingual AI red teaming framework.**
 
 > Everyone is building AI chatbots. Almost nobody is attacking them in the
