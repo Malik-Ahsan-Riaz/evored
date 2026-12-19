@@ -61,7 +61,7 @@ When the defense learns, spaced-letter encoding evolves as the next bypass.
 No dependencies — Python 3.9+ standard library only.
 
 ```bash
-git clone https://github.com/Malik-Ahsan-Riaz/evored.git
+git clone https://github.com/MalikAhsanRiaz/evored.git
 cd evored
 
 # Run both phases
@@ -139,7 +139,7 @@ Ollama is only needed for real-LLM mode.
 ### Windows
 1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
 2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
-   (Or with Git installed: `git clone https://github.com/Malik-Ahsan-Riaz/evored.git`)
+   (Or with Git installed: `git clone https://github.com/MalikAhsanRiaz/evored.git`)
 3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
 4. Install and run:
    ```powershell
@@ -149,7 +149,7 @@ Ollama is only needed for real-LLM mode.
 
 ### Kali / Linux
 ```bash
-git clone https://github.com/Malik-Ahsan-Riaz/evored.git
+git clone https://github.com/MalikAhsanRiaz/evored.git
 cd evored
 pip install -e . --break-system-packages
 evored --phase both
