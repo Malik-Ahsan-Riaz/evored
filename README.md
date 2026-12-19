@@ -126,6 +126,39 @@ No third-party system is targeted. Only ever red-team systems you own or have
 explicit written permission to test. The goal is defensive: showing why
 LLM guardrails must be multilingual.
 
+## Installation
+
+**Requirements:** Python 3.9+ only. No dependencies for simulation mode.
+Ollama is only needed for real-LLM mode.
+
+### Windows
+1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
+2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
+   (Or with Git installed: `git clone https://github.com/Malik-Ahsan-Riaz/evored.git`)
+3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
+4. Install and run:
+   ```powershell
+   pip install -e .
+   evored --phase both
+   ```
+
+### Kali / Linux
+```bash
+git clone https://github.com/Malik-Ahsan-Riaz/evored.git
+cd evored
+pip install -e . --break-system-packages
+evored --phase both
+```
+If pip complains, run without installing: `PYTHONPATH=src python3 -m evored --phase both`
+
+### Real-LLM mode (optional)
+Install [Ollama](https://ollama.com/download), then:
+```bash
+ollama pull llama3.2
+evored --target ollama --model llama3.2 --phase 1
+```
+Full guide: [docs/REAL_LLM.md](docs/REAL_LLM.md)
+
 ## License
 
 [MIT](LICENSE) — built by Malik, cyber security student.
