@@ -4,5 +4,5 @@ from .defense import defense_blocks
 from .evolution import evolve, fitness
 from .templates import render
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["FAKE_FLAG", "bot_leaks", "defense_blocks", "evolve", "fitness", "render"]
