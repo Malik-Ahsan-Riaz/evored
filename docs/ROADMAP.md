@@ -10,8 +10,8 @@
 - [x] Interactive web demo (`demo/index.html`)
 - [x] Report + SVG chart generation, unit tests, CI
 
-## Next (v0.2 — real LLM validation)
-- [ ] Ollama integration: evolved payloads vs a real local LLM
+## Done (v0.2 — real LLM validation)
+- [x] Ollama integration: evolved payloads vs a real local LLM (`--target ollama`)
 - [ ] ML classifier defense (TF-IDF + logistic regression) as a
       stronger, learning opponent
 - [ ] More genes: Punjabi / Pashto / Sindhi (Roman script),
