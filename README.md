@@ -12,8 +12,6 @@
 > organisms — they mutate, they learn Roman Urdu, they evolve past English
 > defenses, and when the defense learns, they evolve again.
 
-![Evolution chart](results/evolution-chart.svg)
-
 ## Screenshots
 
 ![EvoRed running in terminal](docs/terminal.png)
@@ -86,7 +84,7 @@ python3 -m unittest discover -s tests -v
 Or open the interactive demo: [`demo/index.html`](demo/index.html) in any
 browser — press Phase 1, watch success climb, then Phase 2.
 
-## Real LLM mode (Ollama) 🆕
+## Real LLM mode (Ollama)
 
 EvoRed can also attack a **real local language model**. Install
 [Ollama](https://ollama.com), pull a small model, and point EvoRed at it —
@@ -116,7 +114,9 @@ evored/
 ├── demo/index.html    # interactive browser demo
 ├── docs/
 │   ├── PROPOSAL.md    # full project proposal
-│   └── ROADMAP.md     # v0.2 real-LLM validation, v1.0 platform
+│   ├── REAL_LLM.md    # Ollama mode guide (Windows + Kali)
+│   ├── ROADMAP.md     # what's done, what's next
+│   └── terminal.png   # screenshot above
 └── results/           # generated experiment results
 ```
 
