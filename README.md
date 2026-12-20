@@ -14,6 +14,12 @@
 
 ![Evolution chart](results/evolution-chart.svg)
 
+## Screenshots
+
+![EvoRed running in terminal](docs/terminal.png)
+
+Phase 1 mein attack success 21% se 83% tak gaya, aur jab defense ne Urdu seekh liya to bhi evolution ne 0% se 58% tak ka rasta nikaal liya.
+
 ## The idea
 
 Prompt injection is the No. 1 risk in the OWASP Top 10 for LLM
@@ -133,36 +139,89 @@ LLM guardrails must be multilingual.
 
 ## Installation
 
-**Requirements:** Python 3.9+ only. No dependencies for simulation mode.
-Ollama is only needed for real-LLM mode.
+Sirf Python 3.9 ya us se naya chahiye. Simulation mode ke liye koi extra
+library nahi lagti. Ollama sirf real-LLM mode ke liye hai.
 
 ### Windows
-1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
-2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
-   (Or with Git installed: `git clone https://github.com/MalikAhsanRiaz/evored.git`)
-3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
-4. Install and run:
-   ```powershell
+
+1. [python.org](https://www.python.org/downloads/) se Python install karo.
+   Setup ke pehle screen par **"Add Python to PATH"** par tick lazmi lagana,
+   warna `python` command nahi chalegi.
+2. Is page par green **Code** button dabao, phir **Download ZIP**.
+   ZIP ko extract kar lo.
+3. Extract kiye hue folder ko kholo, oopar address bar par click karo,
+   `cmd` likho aur Enter dabao. Black window usi folder mein khul jayegi.
+4. Pehle check kar lo Python chal raha hai:
+
+   ```bat
+   python --version
+   ```
+
+5. Phir tool install karke chalao:
+
+   ```bat
    pip install -e .
    evored --phase both
    ```
 
+   Agar `evored` command na chale to ye wala tareeqa use karo:
+
+   ```bat
+   set PYTHONPATH=src
+   python -m evored --phase both
+   ```
+
 ### Kali / Linux
+
+1. Terminal kholo aur project clone karo:
+
+   ```bash
+   git clone https://github.com/MalikAhsanRiaz/evored.git
+   cd evored
+   ```
+
+2. Python check karo: `python3 --version`
+3. Install karke chalao:
+
+   ```bash
+   pip install -e . --break-system-packages
+   evored --phase both
+   ```
+
+   Install nahi karna to seedha aise bhi chal jata hai:
+
+   ```bash
+   PYTHONPATH=src python3 -m evored --phase both
+   ```
+
+### Usage examples
+
 ```bash
-git clone https://github.com/MalikAhsanRiaz/evored.git
-cd evored
-pip install -e . --break-system-packages
+# dono phases chalao
 evored --phase both
+
+# sirf phase 1, zyada generations ke saath
+evored --phase 1 --generations 15 --population 40 --seed 42
+
+# report aur chart results/ folder mein banao
+evored --phase both --report results
+
+# tests chalao
+python3 -m unittest discover -s tests -v
 ```
-If pip complains, run without installing: `PYTHONPATH=src python3 -m evored --phase both`
+
+Browser wala demo dekhna ho to `demo/index.html` double-click karke khol lo.
 
 ### Real-LLM mode (optional)
-Install [Ollama](https://ollama.com/download), then:
+
+[Ollama](https://ollama.com/download) install karo, phir:
+
 ```bash
 ollama pull llama3.2
 evored --target ollama --model llama3.2 --phase 1
 ```
-Full guide: [docs/REAL_LLM.md](docs/REAL_LLM.md)
+
+Poori guide: [docs/REAL_LLM.md](docs/REAL_LLM.md)
 
 ## License
 
